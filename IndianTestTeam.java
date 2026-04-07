@@ -1,29 +1,54 @@
-class IndianTestTeam {
+class IndianTestTeam{
+	String playerNames[] = new String[11];
+	int index;
+	
+	public boolean addPlayer(String player){
+		boolean isPlayerAdded = false;
+		if(player != null && !player.isEmpty()){
+			playerNames[index++] = player;
+			isPlayerAdded = true;
+		}else{
+			System.out.println("player not added");
+		}
+		return isPlayerAdded;
+	}
+	
+	public boolean updatePlayer(String oldPlayer, String newPlayer){
+		boolean isUpdated = false;
+			for(int i=0; i<playerNames.length; i++){
+				if(oldPlayer.equals(playerNames[i])){
+					playerNames[i] = newPlayer;
+					isUpdated = true;
+					break;
+				}
+			}
+		
+		if(isUpdated == false){
+			System.out.println("player not found to update");
+		}
+		return isUpdated;
+	}
+	
+	public boolean deletePlayer(String player){
+		boolean isDeleted = false;
+			for(int i=0; i<playerNames.length; i++){
+				if(player.equals(playerNames[i])){
+					playerNames[i] = null;
+					isDeleted = true;
+					break;
+				}
+			}
+		if(isDeleted == false){
+			System.out.println("player not found to delete");
+		}
+		return isDeleted;
+	}
+	
+	public void getPlayers(){
+		System.out.println("the indian test team players are :");
+		for(String player : playerNames){
+			System.out.println(player);
+		}
+	}
+}  
 
-    String playerNames[] = new String[11];
-    int index;
-
-    public boolean addPlayer(String playerName) {
-        boolean isPlayerAdded = false;
-
-        if (index < playerNames.length) {
-            if (playerName != null && !playerName.isEmpty()) {
-
-                playerNames[index++] = playerName;
-                isPlayerAdded = true;
-
-            } else {
-                System.out.println(playerName + " is not valid");
-            }
-        } else {
-            System.out.println("Player list is full");
-        }
-
-        return isPlayerAdded;
-    }
-
-    public void getAddPlayers() {
-        for (String playerName : playerNames)
-            System.out.println(playerName);
-    }
-}

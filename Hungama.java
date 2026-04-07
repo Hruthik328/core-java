@@ -1,29 +1,56 @@
-class Hungama {
+class Hungama{
+	String showNames[] = new String[14];
+	int index;
+	
+	public boolean addShow(String show){
+		boolean isShowAdded = false;
+		if(show != null && !show.isEmpty()){
+			showNames[index++] = show;
+			isShowAdded = true;
+		}else{
+			System.out.println("show not added");
+		}
+		return isShowAdded;
+	}
+	
+	public boolean updateShow(String oldShow, String newShow){
+		boolean isUpdated = false;
+		if(oldShow != null && newShow != null){
+			for(int i=0; i<showNames.length; i++){
+				if(oldShow.equals(showNames[i])){
+					showNames[i] = newShow;
+					isUpdated = true;
+					break;
+				}
+			}
+		}
+		if(isUpdated == false){
+			System.out.println("show not found to update");
+		}
+		return isUpdated;
+	}
+	
+	public boolean deleteShow(String show){
+		boolean isDeleted = false;
+			for(int i=0; i<showNames.length; i++){
+				if(show == showNames[i]){
+					showNames[i] = null;
+					isDeleted = true;
+					break;
+				}
+			}
+			
+		if(isDeleted == false){
+			System.out.println("show not found to delete");
+		}
+		return isDeleted;
+	}
+	
+	public void getShows(){
+		System.out.println("the hungama shows are :");
+		for(String show : showNames){
+			System.out.println(show);
+		}
+	}
+}  
 
-    String showNames[] = new String[14];
-    int index;
-
-    public boolean addShow(String showName) {
-        boolean isShowAdded = false;
-
-        if (index < showNames.length) {
-            if (showName != null && !showName.isEmpty()) {
-
-                showNames[index++] = showName;
-                isShowAdded = true;
-
-            } else {
-                System.out.println(showName + " is not valid");
-            }
-        } else {
-            System.out.println("Show list is full");
-        }
-
-        return isShowAdded;
-    }
-
-    public void getAddShows() {
-        for (String showName : showNames)
-            System.out.println(showName);
-    }
-}

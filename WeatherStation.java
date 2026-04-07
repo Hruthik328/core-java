@@ -1,29 +1,59 @@
 class WeatherStation {
-
-    String temperatureReadings[] = new String[17];
+    double temparatureReadings[] = new double[17];
     int index;
 
-    public boolean addTemperature(String temperature) {
+    public boolean addTemperature(double temp) {
         boolean isTemperatureAdded = false;
-
-        if (index < temperatureReadings.length) {
-            if (temperature != null && !temperature.isEmpty()) {
-
-                temperatureReadings[index++] = temperature;
-                isTemperatureAdded = true;
-
-            } else {
-                System.out.println(temperature + " is not valid");
-            }
+        if (index < temparatureReadings.length) {
+            temparatureReadings[index++] = temp;
+            isTemperatureAdded = true;
         } else {
-            System.out.println("Temperature list is full");
+            System.out.println("temperature not added");
         }
-
         return isTemperatureAdded;
     }
 
-    public void getAddTemperatures() {
-        for (String temperature : temperatureReadings)
-            System.out.println(temperature);
+    public boolean updateTemperature(double oldTemp, double newTemp) {
+        boolean isUpdated = false;
+
+        for (int i = 0; i < temparatureReadings.length; i++) {
+            if (temparatureReadings[i] == oldTemp) {
+                temparatureReadings[i] = newTemp;
+                isUpdated = true;
+                break;
+            }
+        }
+
+        if (isUpdated == false) {
+            System.out.println("temperature not found for update");
+        }
+
+        return isUpdated;
+    }
+
+    public boolean deleteTemperature(double temp) {
+        boolean isDeleted = false;
+
+        for (int i = 0; i < temparatureReadings.length; i++) {
+            if (temparatureReadings[i] == temp) {
+                temparatureReadings[i] = 0.0; 
+                isDeleted = true;
+                break;
+            }
+        }
+
+        if (isDeleted == false) {
+            System.out.println("temperature not found for delete");
+        }
+
+        return isDeleted;
+    }
+
+    public void getTemperatures() {
+        System.out.println("the temperature readings are :");
+        for (double temp : temparatureReadings) {
+            System.out.println(temp);
+        }
     }
 }
+

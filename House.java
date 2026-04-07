@@ -1,29 +1,54 @@
-class House {
+class House{
+	String indoorGames[] = new String[6];
+	int index;
+	
+	public boolean addGame(String game){
+		boolean isGameAdded = false;
+		if(game != null && !game.isEmpty()){
+			indoorGames[index++] = game;
+			isGameAdded = true;
+		}else{
+			System.out.println("game not added");
+		}
+		return isGameAdded;
+	}
+	
+	public boolean updateGame(String oldGame, String newGame){
+		boolean isUpdated = false;
+			for(int i=0; i<indoorGames.length; i++){
+				if(oldGame.equals(indoorGames[i])){
+					indoorGames[i] = newGame;
+					isUpdated = true;
+					break;
+				}
+			}
+			
+		if(isUpdated == false){
+			System.out.println("game not found to update");
+		}
+		return isUpdated;
+	}
+	
+	public boolean deleteGame(String game){
+		boolean isDeleted = false;
+			for(int i=0; i<indoorGames.length; i++){
+				if(game.equals(indoorGames[i])){
+					indoorGames[i] = null;
+					isDeleted = true;
+					break;
+				}
+			}
+		if(isDeleted == false ){
+			System.out.println("game not found to delete");
+		}
+		return isDeleted;
+	}
+	
+	public void getGames(){
+		System.out.println("the indoor games are :");
+		for(String game : indoorGames){
+			System.out.println(game);
+		}
+	}
+}  
 
-    String indoorGames[] = new String[6];
-    int index;
-
-    public boolean addGame(String game) {
-        boolean isGameAdded = false;
-
-        if (index < indoorGames.length) {
-            if (game != null && !game.isEmpty()) {
-
-                indoorGames[index++] = game;
-                isGameAdded = true;
-
-            } else {
-                System.out.println(game + " is not valid");
-            }
-        } else {
-            System.out.println("Games list is full");
-        }
-
-        return isGameAdded;
-    }
-
-    public void getAddGames() {
-        for (String game : indoorGames)
-            System.out.println(game);
-    }
-}

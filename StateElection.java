@@ -1,29 +1,60 @@
 class StateElection {
-
     String partyNames[] = new String[7];
     int index;
 
-    public boolean addParty(String partyName) {
+    public boolean addParty(String party) {
         boolean isPartyAdded = false;
-
-        if (index < partyNames.length) {
-            if (partyName != null && !partyName.isEmpty()) {
-
-                partyNames[index++] = partyName;
-                isPartyAdded = true;
-
-            } else {
-                System.out.println(partyName + " is not valid");
-            }
+        if (party != null && !party.isEmpty()) {
+    partyNames[index++] = party;
+            isPartyAdded = true;
         } else {
-            System.out.println("Party list is full");
+            System.out.println("party not added");
         }
-
         return isPartyAdded;
     }
+    public boolean updateParty(String oldParty, String newParty) {
+        boolean isUpdated = false;
 
-    public void getAddParties() {
-        for (String partyName : partyNames)
-            System.out.println(partyName);
+        
+            for (int i = 0; i < partyNames.length; i++) {
+                if (partyNames[i] != null && partyNames[i]==oldParty) {
+                    partyNames[i] = newParty;
+                    isUpdated = true;
+                    break;
+         }
+            }
+        
+
+        if (isUpdated == false) {
+            System.out.println("party not found for update");
+        }
+
+        return isUpdated;
+    }
+    public boolean deleteParty(String party) {
+        boolean isDeleted = false;
+
+            for (int i = 0; i < partyNames.length; i++) {
+                if (partyNames[i]== party) {
+                    partyNames[i] = null;
+                    isDeleted = true;
+                    break;
+                }
+            }
+        
+
+        if (isDeleted == false) {
+            System.out.println("party not found for delete");
+        }
+
+        return isDeleted;
+    }
+
+    public void getParties() {
+        System.out.println("the political parties are :");
+        for (String party : partyNames) {
+            System.out.println(party);
+        }
     }
 }
+

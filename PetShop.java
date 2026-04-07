@@ -1,29 +1,59 @@
 class PetShop {
-
     String accessories[] = new String[16];
     int index;
 
     public boolean addAccessory(String accessory) {
         boolean isAccessoryAdded = false;
-
-        if (index < accessories.length) {
-            if (accessory != null && !accessory.isEmpty()) {
-
-                accessories[index++] = accessory;
-                isAccessoryAdded = true;
-
-            } else {
-                System.out.println(accessory + " is not valid");
-            }
+        if (accessory != null && !accessory.isEmpty()) {
+            accessories[index++] = accessory;
+            isAccessoryAdded = true;
         } else {
-            System.out.println("Accessories list is full");
+            System.out.println("accessory not added");
         }
-
         return isAccessoryAdded;
     }
 
-    public void getAddAccessories() {
-        for (String accessory : accessories)
+    public boolean updateAccessory(String oldAccessory, String newAccessory) {
+        boolean isUpdated = false;
+
+            for (int i = 0; i < accessories.length; i++) {
+                if (accessories[i] != null && accessories[i].equals(oldAccessory)) {
+                    accessories[i] = newAccessory;
+                    isUpdated = true;
+                    break;
+                }
+            }
+
+        if (isUpdated == false) {
+            System.out.println("accessory not found for update");
+        }
+
+        return isUpdated;
+    }
+
+    public boolean deleteAccessory(String accessory) {
+        boolean isDeleted = false;
+
+            for (int i = 0; i < accessories.length; i++) {
+                if (accessories[i] != null && accessories[i]== accessory) {
+                    accessories[i] = null;
+                    isDeleted = true;
+                    break;
+                }
+            }
+
+        if (isDeleted == false) {
+            System.out.println("accessory not found for delete");
+        }
+
+        return isDeleted;
+    }
+
+    public void getAccessories() {
+        System.out.println("the pet accessories are :");
+        for (String accessory : accessories) {
             System.out.println(accessory);
+        }
     }
 }
+

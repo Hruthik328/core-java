@@ -1,29 +1,59 @@
 class PoliceStation {
-
     String caseNames[] = new String[16];
     int index;
 
     public boolean addCase(String caseName) {
         boolean isCaseAdded = false;
-
-        if (index < caseNames.length) {
-            if (caseName != null && !caseName.isEmpty()) {
-
-                caseNames[index++] = caseName;
-                isCaseAdded = true;
-
-            } else {
-                System.out.println(caseName + " is not valid");
-            }
+        if (caseName != null && !caseName.isEmpty()) {
+            caseNames[index++] = caseName;
+            isCaseAdded = true;
         } else {
-            System.out.println("Case list is full");
+            System.out.println("case not added");
         }
-
         return isCaseAdded;
     }
 
-    public void getAddCases() {
-        for (String caseName : caseNames)
+    public boolean updateCase(String oldCase, String newCase) {
+        boolean isUpdated = false;
+
+            for (int i = 0; i < caseNames.length; i++) {
+                if (caseNames[i] != null && caseNames[i]==oldCase) {
+                    caseNames[i] = newCase;
+                    isUpdated = true;
+                    break;
+                }
+            }
+
+        if (isUpdated == false) {
+            System.out.println("case not found for update");
+        }
+
+        return isUpdated;
+    }
+
+    public boolean deleteCase(String caseName) {
+        boolean isDeleted = false;
+
+            for (int i = 0; i < caseNames.length; i++) {
+                if (caseNames[i] != null && caseNames[i].equals(caseName)) {
+                    caseNames[i] = null;
+                    isDeleted = true;
+                    break;
+                }
+            }
+
+        if (isDeleted == false) {
+            System.out.println("case not found for delete");
+        }
+
+        return isDeleted;
+    }
+
+    public void getCases() {
+        System.out.println("the police cases are :");
+        for (String caseName : caseNames) {
             System.out.println(caseName);
+        }
     }
 }
+

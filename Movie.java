@@ -1,29 +1,53 @@
-class Movie {
+class Movie{
+	String casts[] = new String[9];
+	int index;
+	
+	public boolean addCast(String cast){
+		boolean isCastAdded = false;
+		if(cast != null && !cast.isEmpty()){
+			casts[index++] = cast;
+			isCastAdded = true;
+		}else{
+			System.out.println("cast not added");
+		}
+		return isCastAdded;
+	}
+	
+	public boolean updateCast(String oldCast, String newCast){
+		boolean isUpdated = false;
+			for(int i=0; i<casts.length; i++){
+				if(oldCast==casts[i]){
+					casts[i] = newCast;
+					isUpdated = true;
+					break;
+				}
+			}
+		if(isUpdated == false){
+			System.out.println("cast not found to update");
+		}
+		return isUpdated;
+	}
+	
+	public boolean deleteCast(String cast){
+		boolean isDeleted = false;
+			for(int i=0; i<casts.length; i++){
+				if(cast.equals(casts[i])){
+					casts[i] = null;
+					isDeleted = true;
+					break;
+				}
+			}
+		if(isDeleted==false){
+			System.out.println("cast not found to delete");
+		}
+		return isDeleted;
+	}
+	
+	public void getCasts(){
+		System.out.println("the movie casts are :");
+		for(String cast : casts){
+			System.out.println(cast);
+		}
+	}
+}  
 
-    String cast[] = new String[9];
-    int index;
-
-    public boolean addCast(String castName) {
-        boolean isCastAdded = false;
-
-        if (index < cast.length) {
-            if (castName != null && !castName.isEmpty()) {
-
-                cast[index++] = castName;
-                isCastAdded = true;
-
-            } else {
-                System.out.println(castName + " is not valid");
-            }
-        } else {
-            System.out.println("Cast list is full");
-        }
-
-        return isCastAdded;
-    }
-
-    public void getAddCast() {
-        for (String castName : cast)
-            System.out.println(castName);
-    }
-}

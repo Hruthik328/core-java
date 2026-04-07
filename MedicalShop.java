@@ -1,29 +1,53 @@
-class MedicalShop {
+class MedicalShop{
+	String medicineNames[] = new String[10];
+	int index;
+	
+	public boolean addMedicine(String medicine){
+		boolean isMedicineAdded = false;
+		if(medicine != null && !medicine.isEmpty()){
+			medicineNames[index++] = medicine;
+			isMedicineAdded = true;
+		}else{
+			System.out.println("medicine not added");
+		}
+		return isMedicineAdded;
+	}
+	
+	public boolean updateMedicine(String oldMedicine, String newMedicine){
+		boolean isUpdated = false;
+			for(int i=0; i<medicineNames.length; i++){
+				if(oldMedicine.equals(medicineNames[i])){
+					medicineNames[i] = newMedicine;
+					isUpdated = true;
+					break;
+				}
+			}
+		if(isUpdated == false){
+			System.out.println("medicine not found to update");
+		}
+		return isUpdated;
+	}
+	
+	public boolean deleteMedicine(String medicine){
+		boolean isDeleted = false;
+			for(int i=0; i<medicineNames.length; i++){
+				if(medicine.equals(medicineNames[i])){
+					medicineNames[i] = null;
+					isDeleted = true;
+					break;
+				}
+			}
+		if(isDeleted == false){
+			System.out.println("medicine not found to delete");
+		}
+		return isDeleted;
+	}
+	
+	public void getMedicines(){
+		System.out.println("the medicines are :");
+		for(String medicine : medicineNames){
+			System.out.println(medicine);
+		}
+	}
+}  
 
-    String medicineNames[] = new String[10];
-    int index;
-
-    public boolean addMedicine(String medicineName) {
-        boolean isMedicineAdded = false;
-
-        if (index < medicineNames.length) {
-            if (medicineName != null && !medicineName.isEmpty()) {
-
-                medicineNames[index++] = medicineName;
-                isMedicineAdded = true;
-
-            } else {
-                System.out.println(medicineName + " is not valid");
-            }
-        } else {
-            System.out.println("Medicine list is full");
-        }
-
-        return isMedicineAdded;
-    }
-
-    public void getAddMedicines() {
-        for (String medicineName : medicineNames)
-            System.out.println(medicineName);
-    }
-}

@@ -1,29 +1,54 @@
-class Amazon {
-
-    String categoryNames[] = new String[21];
-    int index;
-
-    public boolean addCategory(String categoryName) {
-        boolean isCategoryAdded = false;
-
-        if (index < categoryNames.length) {
-            if (categoryName != null && !categoryName.isEmpty()) {
-
-                categoryNames[index++] = categoryName;
-                isCategoryAdded = true;
-
-            } else {
-                System.out.println(categoryName + " is not valid");
-            }
-        } else {
-            System.out.println("Category list is full");
-        }
-
-        return isCategoryAdded;
-    }
-
-    public void getAddCategories() {
-        for (String categoryName : categoryNames)
-            System.out.println(categoryName);
-    }
-}
+class Amazon{
+	String categoryNames[] = new String[21];
+	int index;
+	
+	public boolean addCategory(String category){ 
+		boolean isCategoryAdded = false;
+		if(category != null && !category.isEmpty()){
+			categoryNames[index++] = category;
+			isCategoryAdded = true;
+		}else{
+			System.out.println("category not added");
+		}
+		return isCategoryAdded;
+	}
+	
+	public boolean updateCategory(String oldCategory, String newCategory){
+		boolean isUpdated = false;
+	
+			for(int i=0; i<categoryNames.length; i++){
+				if(oldCategory.equals(categoryNames[i])){
+					categoryNames[i] = newCategory;
+					isUpdated = true;
+					break;
+				}
+			}
+	
+		if(isUpdated == false){
+			System.out.println("category not found to update");
+		}
+		return isUpdated;
+	}
+	
+	public boolean deleteCategory(String category){
+		boolean isDeleted = false;
+			for(int i=0; i<categoryNames.length; i++){
+				if(category == categoryNames[i]){
+					categoryNames[i] = null;
+					isDeleted = true;
+					break;
+				}
+			}
+		if(isDeleted == false){
+			System.out.println("category not found to delete");
+		}
+		return isDeleted;
+	}
+	
+	public void getCategories(){
+		System.out.println("the amazon categories are :");
+		for(String category : categoryNames){
+			System.out.println(category);
+		}
+	}
+}           
