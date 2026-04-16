@@ -1,0 +1,276 @@
+1] Explain constructor chaining using this() with example.
+
+   --> Constractor is a special type of method which is the class name same sa the method name and do not have an return type.
+   
+   they are three constructor types:
+   
+   1)Default constructor: constructor method without have parameter.
+   
+          ex: class facbook {
+		  
+		      facebook(){
+			  
+			  }
+			  }
+		  
+   2)copy constructor: when the object is create for the class using new keyword we called the copy constructor,
+         ex:
+		 
+		 facebook ref = new facebook();
+		 
+   3) parameter constructor: constructor method with parameter.
+   
+         ex:
+		 
+		 class facbook {
+		  
+		      facebook(Account account){
+			  
+			  }
+			  }
+		  
+	ex :
+	
+	    class Instagram {
+		
+		Account account;
+		
+		Instagram(Account account) {
+		
+		
+		}
+		
+		public void getAccount() {
+		
+		}
+		}
+		
+		class InstagramExecutor {
+		
+		Public static void main(String [] args){
+		
+		Instagram ref = new Instagram();
+		
+		}
+		}
+		
+2}Explain default values assigned to instance variabls in java with example
+
+--> 
+
+class instgarm {
+
+     int instaId;
+	 String AccountName;
+	 
+	 System.out.println(instaId);
+	 System.out.println(AccountName);
+	 
+	 }
+	 
+	 
+
+3)write java program to perform CRUD operation on ann array:
+    
+Create an array
+Read/display elemnt
+Update an element
+delete an element
+
+
+class chitranna{
+	String ingredients[] = new String[12];
+	int index;
+	
+	public boolean addIngredient(String ingredient){
+		boolean isIngredientAdded = false;
+		if(ingredient != null && !ingredient.isEmpty()){
+			ingredients[index++] = ingredient;
+			isIngredientAdded = true;
+		}else{
+			System.out.println("ingredient not added");
+		}
+		return isIngredientAdded;
+	}
+	
+	public boolean updateIngredient(String oldIngredient, String newIngredient){
+		boolean isUpdated = false;
+			for(int i=0; i<ingredients.length; i++){
+				if(oldIngredient.equals(ingredients[i])){
+					ingredients[i] = newIngredient;
+					isUpdated = true;
+					break;
+				}
+			}
+		
+		if(isUpdated == true){
+			System.out.println("ingredient not found to update");
+		}
+		return isUpdated;
+	}
+	
+	public boolean deleteIngredient(String ingredient){
+		boolean isDeleted = false;
+		
+			for(int i=0; i<ingredients.length; i++){
+				if(ingredient.equals(ingredients[i])){
+					ingredients[i] = null;
+					isDeleted = true;
+					break;
+				}
+			}
+		
+		
+		if(isDeleted== false){
+			System.out.println("ingredient not found to delete");
+		}
+		return isDeleted;
+	}
+	
+	public void getIngredients(){
+		System.out.println("the chitranna ingredients are :");
+		for(String ingredient : ingredients){
+			System.out.println(ingredient);
+		}
+	}
+}  
+
+
+	
+		
+		
+   
+   
+   
+   
+4)Write program to demonstrate a default constructor.
+
+  
+
+--> Default constructor: constructor method without have parameter.
+
+class facebook {
+   //default constructor
+     facebook () {
+	 System.out.println("default constructor");
+	 
+	 }
+	}
+	
+	class facebookRunner{
+	
+	public static void main(String [] args) {
+	facbook ref = new facebook();
+	}
+	}
+	 constructor are called when the object is created.
+	
+	
+
+
+
+5)write a program using a parameterized constructor
+
+
+-->  parameter constructor: constructor method with parameter.
+
+     class Hospital {
+	 
+	 int hospitalId;
+	 String hospitalName; 
+	 
+	 hospital(int hid, String hName){
+	  
+	  this.hid = hospitalId;
+	  this.hName = hospitalName;
+	  
+	  System.out.println("hospital id is" +hid);
+	  System.out.println("hospital name is" +hName);
+	 
+	 }
+	 }
+	 
+	 class HospitalRunner(){
+	 
+	 public static void main(String [] args){
+	 
+	 Hospital ref = new Hospital(301,"JC hospital);
+	 System.out.println(ref);
+	 }
+	 }
+	 
+	 
+
+
+6)what is a constructor in java ? who provide the default constructor ?
+
+--> --> Constractor is a special type of method which is the class name same sa the method name and do not have an return type.
+   
+   they are three constructor types:
+   
+   1)Default constructor: constructor method without have parameter.
+   
+          ex: class facbook {
+		  
+		      facebook(){
+			  
+			  }
+			  }
+		  
+   2)copy constructor: when the object is create for the class using new keyword we called the copy constructor,
+         ex:
+		 
+		 facebook ref = new facebook();
+		 
+   3) parameter constructor: constructor method with parameter.
+   
+         ex:
+		 
+		 class facbook {
+		  
+		      facebook(Account account){
+			  
+			  }
+			  }
+		  
+	ex :
+	
+	    class Instagram {
+		
+		Account account;
+		
+		Instagram(Account account) {
+		
+		
+		}
+		
+		public void getAccount() {
+		
+		}
+		}
+		
+		class InstagramExecutor {
+		
+		Public static void main(String [] args){
+		
+		Instagram ref = new Instagram();
+		
+		}
+		}
+		
+		--> compiler are give the default constructor to the the every class.
+
+
+
+7)can a constructor  have return type?why ?
+
+   -->  constructor do not using return type, when the object is created the particular class, constructor of that class are called based on the constructor type and 
+   number of the parameter.
+
+8)give a real- world example of a has-a relationship?
+
+--> In the real world example is the Tourist place contain hotel contain floor and floor contain room,
+
+
+    tourist place -- > hotel ---> floor ----> room.
+
